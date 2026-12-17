@@ -28,6 +28,8 @@ const db=LIVE?{
 const isAdmin=()=>LIVE?!!tok:true;
 $('pv').hidden=LIVE;
 // --- home
+const PH={'':'tircha',gham:'peeche',zindagi:'saamne',waqt:'side',samaj:'haath'};
+const BP={8:'side',6:'peeche',13:'peeche',21:'tircha',22:'tircha',23:'side',30:'saamne',3:'side',4:'saamne',7:'side',9:'saamne',10:'tircha',17:'side',18:'saamne',19:'peeche',25:'peeche',26:'tircha',16:'tircha',12:'saamne',5:'side',14:'tircha',15:'peeche'};
 const SORT=[['views','Most viewed'],['likes','Most liked'],['shares','Most shared']];let topic='',sort='',homeY=0;
 [['','Sab'],...CAT].forEach(([k,t])=>$('tabs').append(E('a',{href:'#'+(k||'home'),textContent:t},E('span',{textContent:' '+X.filter(p=>!k||p.c==k).length}))));
 SORT.forEach(([k,t])=>$('sort').append(E('button',{textContent:t,onclick(){sort=sort==k?'':k;home()}})));
@@ -35,11 +37,13 @@ const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const card=p=>{const s=N[p.s],th=E('div',{className:'th',innerHTML:scene(p.n,1)});
  if(p.a)th.append(E('span',{className:'pl',innerHTML:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10L5 18Z" fill="currentColor"/></svg>'}));th.append(E('span',{className:'du',textContent:p.a?mmss(p.a.d):'Padho'}));
  return E('a',{className:'item',href:'#'+p.s},E('h3',{textContent:p.t}),th,E('p',{textContent:p.x}),E('p',{className:'st',textContent:`${s.views} views, ${s.likes} likes, ${s.shares} shares`}))};
-function home(){const L=$('list'),all=topic?X.filter(p=>p.c==topic):X;L.textContent='';
+function hero(){const c=CAT.find(c=>c[0]==topic),f='photo/'+PH[topic]+'.webp',i=$('hp');$('hero').classList.toggle('tp',!!c);$('ht').hidden=!c;$('ht').textContent=c?c[1]:'';$('hd').textContent=c?c[2]:'Ishq, gham, zindagi aur samaj. Suno, padho, mehsoos karo.';
+ i.className=topic;if(i.getAttribute('src')!=f){i.src=f;void i.offsetWidth;i.classList.add('in')}}
+function home(){hero();const L=$('list'),all=topic?X.filter(p=>p.c==topic):X;L.textContent='';
  [...$('tabs').children].forEach((b,i)=>(i?CAT[i-1][0]:'')==topic?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));[...$('sort').children].forEach((b,i)=>b.setAttribute('aria-pressed',SORT[i][0]==sort));
  $('back').href='#'+(topic||'home');$('bt').textContent=topic?CAT.find(c=>c[0]==topic)[1]:'Sab shayari';
  if(sort){const r=all.filter(p=>N[p.s][sort]>0).sort((x,y)=>N[y.s][sort]-N[x.s][sort]);L.append(E('h2',{textContent:SORT.find(t=>t[0]==sort)[1]}),E('p',{className:'sub',textContent:r.length?'Sabse upar wali sabse aage hai.':'Yahan abhi ginti shuru nahi hui. Koi shayari kholo, phir dekho.'}),...r.map(card));return}
- CAT.filter(c=>!topic||c[0]==topic).forEach(([k,t,d])=>{const q=X.filter(p=>p.c==k),n=topic?q.length:2;L.append(E('section',{},E('h2',{textContent:t}),E('p',{className:'sub',textContent:d}),...q.slice(0,n).map(card),...(n<q.length?[E('a',{className:'all',href:'#'+k,textContent:`${t} ki saari ${q.length} shayari dekho`})]:[])))})}
+ CAT.filter(c=>!topic||c[0]==topic).forEach(([k,t,d])=>{const q=X.filter(p=>p.c==k),n=topic?q.length:2;L.append(E('section',{},...(topic?[]:[E('h2',{textContent:t}),E('p',{className:'sub',textContent:d})]),...q.slice(0,n).map(card),...(n<q.length?[E('a',{className:'all',href:'#'+k,textContent:`${t} ki saari ${q.length} shayari dekho`})]:[])))})}
 // --- player
 let cur=null,W=[],LN=[],cw=-1,cl=-1,music=true,sp=1,gen=0;const SP=[.55,.7,.85,1,1.15,1.3,1.5];let fade=0;
 const place=()=>{const d=LN[cl];if(d)$('roll').style.transform=`translateY(${Math.round($('view').clientHeight*.46-d.offsetTop+$('roll').offsetTop-d.offsetHeight/2)}px)`};
@@ -71,7 +75,7 @@ const words=(h,arr)=>arr.forEach(t=>{const k=M[t.toLowerCase().replace(/[^a-z'-]
 function counts(){const s=N[cur0.s];$('lc').textContent=s.likes;$('sc').textContent=s.shares;$('vc').textContent=s.views+' views';$('like').setAttribute('aria-pressed',mine.has(cur0.s))}
 let cur0=null;
 function post(p){gen++;stop();cur0=p;cur=p.a?p:null;document.title=p.t+', Huroof by AA';
- $('pic').innerHTML=scene(p.n,!p.a);$('stage').classList.toggle('mute',!p.a);for(const i of['bar','big','mark'])$(i).hidden=!p.a;$('soon').hidden=!!p.a;
+ $('pic').innerHTML=scene(p.n,0,1);$('stage').style.setProperty('--bi',`url(photo/${BP[p.n]}-r.webp)`);$('stage').style.setProperty('--bc',glow(p.n));$('stage').classList.toggle('mute',!p.a);for(const i of['bar','big','mark'])$(i).hidden=!p.a;$('soon').hidden=!!p.a;
  const R=$('roll');R.textContent='';R.style.transform='';W=[];LN=[];cw=cl=-1;
  const L=p.a?p.l:[[p.st[0][0].split(' ').slice(0,26).concat(p.pr?['...']:[]),null]];
  L.forEach(([r,h],i)=>{const d=E('div',{className:'ln on'}),mk=(x,c)=>{const q=E('p',{className:c});if(c=='h')q.lang='hi';const o=x.map(t=>{const s=E('span',{className:'w',textContent:t});q.append(s,' ');return s});d.append(q);return o};
