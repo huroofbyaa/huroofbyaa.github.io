@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8">
+<title>Huroof by AA</title>
+<meta name="claude:search" content="Huroof by AA is a Hinglish and Hindi shayari website. Visitors browse poems by topic, each with its own illustrated thumbnail, open one to hear it recited with every word lighting up in time, read the text, and like, share or comment. Sorting by most viewed, most liked and most shared. Dark plum look. Also: poetry blog, lyric video site.">
+<meta name="description" content="Ishq, gham, zindagi aur samaj par shayari. Suno, padho, mehsoos karo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;500;600&family=Hind:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#22141c;--card:#36222d;--line:#553844;--ink:#f5e6e0;--dim:#cdb0aa;--glow:#ffe2a6;--on:#3a1524}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ez{font-family:Eczar,Georgia,serif;font-weight:600;line-height:1.15;margin:0}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}[hidden]{display:none!important}
+.wrap{max-width:720px;margin:auto;padding-inline:20px}
+.logo{display:inline-flex;align-items:baseline;gap:.3em;text-decoration:none;font-size:32px}.logo b{font:600 1em/1 Eczar,Georgia,serif;color:#fff6f0}.logo i{font-style:normal;position:relative}.logo i::after{content:"";position:absolute;left:50%;bottom:-.16em;width:.22em;height:.22em;margin-left:-.16em;border-radius:50%;background:var(--glow)}.logo small{font:500 .47em/1 Hind,sans-serif;color:#f6d9cf}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:22px;padding:8px 18px;text-decoration:none;min-height:44px}.btn b{font-weight:500}
+.note{color:var(--dim);font-size:15px}
+#say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--glow);color:var(--on);border-radius:14px;padding:12px 20px;z-index:20;width:max-content;max-width:calc(100vw - 32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#home header{padding-block:52px 30px}#home header .logo{font-size:clamp(52px,15vw,84px)}#home header p{font-size:19px;margin-top:26px;max-width:34ch}
+#tabs{display:flex;flex-wrap:wrap;gap:10px}#tabs button{border:0;border-radius:22px;background:var(--card);padding:8px 18px}#tabs [aria-pressed=true]{background:var(--glow);color:var(--on);font-weight:500}
+#home h2{font-size:34px;margin:44px 0 4px}#home .sub{color:var(--dim);margin-bottom:26px}
+.item{display:block;text-decoration:none;margin-bottom:52px}.item h3{font-size:25px;font-weight:500;margin-bottom:12px}
+.th{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/8.4;background:var(--card)}.th svg{display:block;width:100%;height:100%}
+.th .pl{position:absolute;left:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--glow);color:var(--on);display:grid;place-items:center}.th .pl svg{width:22px;height:22px}
+.th .du{position:absolute;right:12px;bottom:12px;background:#180c13d9;border-radius:8px;padding:2px 10px;font-size:15px}
+.item p{margin-top:12px;color:var(--ink)}.item .st{color:var(--dim);font-size:15px;margin-top:6px}.item:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--glow)}
+</style>
+<main id="home"><div class="wrap"><header><h1><span class="logo"><b>Huroo<i>f</i></b><small>by AA</small></span></h1><p>Ishq, gham, zindagi aur samaj. Suno, padho, mehsoos karo.</p></header>
+<div id="tabs" role="group" aria-label="Shayari kaise dekhni hai"></div><div id="list"></div></div></main>
+<style>
+#stage{position:relative;height:min(82svh,720px);min-height:560px;overflow:hidden;background:var(--bg)}#pic,#pic svg{position:absolute;inset:0;width:100%;height:100%}#pic::after{content:"";position:absolute;inset:0;background:#140a1073}
+.rain{animation:rn .9s linear infinite}@keyframes rn{from{transform:translate(8px,-40px)}to{transform:translate(-8px,40px)}}
+#top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;z-index:3}#top .logo{font-size:30px}#top .btn{background:#180c13b3;padding-inline:14px}
+#view{position:absolute;inset:66px 0 92px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+#roll{max-width:680px;margin:auto;padding:0 18px;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.ln{padding:22px 0;text-align:center;opacity:.22;transition:opacity .8s}.ln.on{opacity:1}.ln.past{opacity:0}.ln p{font-family:Eczar,Georgia,serif;text-shadow:0 1px 8px #000a}
+.r{font-size:clamp(23px,5.6vw,33px);line-height:1.42;font-weight:500;color:#fff8f2}.h{font-size:clamp(19px,4.5vw,25px);line-height:1.6;color:#f8e2d6;margin-top:18px}
+.w{padding:1px 3px;margin:0 -2px;border-radius:5px;transition:background .18s,color .18s}.w.now{background:var(--glow);color:var(--on);text-shadow:none}
+#big{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:4;background:var(--glow);color:var(--on);border:0;border-radius:30px;height:58px;padding:0 28px;font-weight:500;font-size:18px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+#mark{position:absolute;right:18px;bottom:98px;z-index:3;font-size:15px}
+#bar{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:10px;padding:14px 16px 20px;background:var(--bg);z-index:3}#bar button{flex:none;height:46px;min-width:46px;border:0;border-radius:23px;background:var(--card);display:grid;place-items:center}#bar #spd{min-width:62px;font-size:15px}#bar [aria-pressed=false]{color:#a07f80}
+#seek{flex:1;accent-color:var(--glow);height:44px}#time{font-size:15px;font-variant-numeric:tabular-nums;min-width:34px;text-align:end}
+#soon{position:absolute;inset:auto 0 0;padding:20px;text-align:center;background:var(--bg);z-index:3}
+#stage.mute{height:min(56svh,460px);min-height:380px}#stage.mute #view{bottom:70px}
+</style>
+<main id="post" hidden><section id="stage" aria-label="Shayari player"><div id="pic"></div>
+<div id="top"><a class="btn" href="#home" id="back"><svg width="12" height="18" viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 2L3 9L10 16"/></svg>Sab shayari</a><a class="logo" href="#home" aria-label="Huroof by AA, home"><b>Huroo<i>f</i></b></a></div>
+<div id="view"><div id="roll"></div></div><button id="big"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1L17 10L1 19Z" fill="currentColor"/></svg>Shayari suno</button><span id="mark">© AA</span>
+<div id="bar"><button id="play" aria-label="Chalao"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path id="pi" d="M4 2L18 10L4 18Z" fill="currentColor"/></svg></button><input id="seek" type="range" min="0" step="0.1" value="0" aria-label="Shayari mein aage ya peeche jao"><span id="time">0:00</span><button id="spd"></button><button id="saaz" aria-pressed="true" aria-label="Background music"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 17V4L18 2V15"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="15.5" cy="15" r="2.5"/><path id="cut" d="M2 2L20 20" style="display:none"/></svg></button></div>
+<p id="soon">Awaaz jald aayegi. Tab tak neeche padho.</p></section>
+<audio id="a" preload="auto"></audio><audio id="m" preload="auto"></audio>
+<style>
+#text{padding-block:44px 36px}#text h1{font-size:clamp(32px,7.4vw,46px)}#by{color:var(--dim);margin:10px 0 32px}
+.sh{margin:0 0 32px}.sh p{font-family:Eczar,Georgia,serif}.hin{font-size:21px;line-height:1.6}.pr .hin{font:18px/1.75 Hind,sans-serif}.dev{font-size:19px;line-height:1.75;color:var(--dim);margin-top:12px}
+.g{all:unset;cursor:pointer;border-bottom:2px dotted var(--glow)}.g:focus-visible{outline:2px solid var(--glow)}
+#cr{background:var(--card);border-radius:14px;padding:14px 18px;margin-bottom:20px;font-size:16px}
+#act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:40px}#like[aria-pressed=true]{background:#e08b7c;color:#2a0f1a}
+#com{border-top:1px solid var(--line);padding-block:34px 44px}#com h2,#next h2{font-size:28px}#cnt{font:500 17px Hind,sans-serif;background:var(--card);border-radius:14px;padding:3px 12px;vertical-align:middle}
+form{display:grid;gap:12px;margin-top:18px}label{font-size:15px}form input,form textarea{width:100%;display:block;margin-top:4px;background:var(--card);border:1px solid #7a5260;border-radius:12px;padding:11px 14px;font-size:16px}form button{justify-self:start;background:var(--glow);color:var(--on);border:0;border-radius:22px;padding:8px 24px;font-weight:500}
+#cl article{background:var(--card);border-radius:14px;padding:14px 18px;margin-top:14px;overflow-wrap:anywhere;display:grid;grid-template-columns:42px 1fr auto;column-gap:14px}#cl i{grid-row:span 3;width:42px;height:42px;border-radius:50%;background:#e08b7c;color:#2a0f1a;display:grid;place-items:center;font:600 20px Eczar,serif}#cl b,#cl p,#cl small{grid-column:2}#cl small{color:var(--dim);font-size:14px}#cl button{grid-column:3;grid-row:1/span 3;background:none;border:0;color:var(--dim);padding:0 4px;font-size:15px}#cl .ad{color:#ffb3a5}
+#next{padding-bottom:40px}#next a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:19px;text-underline-offset:4px}
+</style>
+<div class="wrap"><article id="text"><h1 id="ti"></h1><p id="by"></p><div id="poem"></div></article>
+<p id="cr"></p><div id="act"><button class="btn" id="like" aria-pressed="false"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><path d="M10 17L2 9A4.7 4.7 0 0 1 10 3.5A4.7 4.7 0 0 1 18 9Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pasand <b id="lc">0</b></button><button class="btn" id="share">Share <b id="sc">0</b></button><span class="note" id="vc"></span></div>
+<section id="com"><h2>Comments <span id="cnt">0</span></h2><form id="f"><label>Naam<input id="nm" maxlength="40" autocomplete="off"></label><label>Comment<textarea id="ct" rows="2" maxlength="500" placeholder="Ye shayari kaisi lagi?"></textarea></label><p class="note" id="err" role="alert" hidden></p><button id="go">Post</button></form><div id="cl"></div></section>
+<nav id="next" aria-label="Aur shayari"><h2>Aage suno</h2><div id="nl"></div></nav></div></main>
+<main id="admin" class="wrap" style="padding-block:50px" hidden><h1>AA ka kamra</h1><div id="ab"></div></main>
+<style>footer{background:var(--card);padding-block:28px}footer .logo{margin-bottom:14px}footer p{font-size:15px;color:var(--dim);margin:4px 0}</style>
+<footer><div class="wrap"><a class="logo" href="#home"><b>Huroo<i>f</i></b><small>by AA</small></a><p>हुरूफ़, yaani akshar. Jinse har baat shuru hoti hai.</p><p>© AA. Sabhi adhikar surakshit. Shayari share karo to naam ke saath.</p><p>Awaaz: <a href="https://elevenlabs.io">elevenlabs.io</a> ki AI voices</p><p id="pv" hidden>Preview: ginti aur comments abhi sirf isi browser mein rehte hain.</p></div></footer>
+<div id="say" role="status" hidden></div>
+<script src="config.js"></script><script src="data.js"></script><script src="scenes.js"></script><script src="app.js"></script>
+</body></html>
