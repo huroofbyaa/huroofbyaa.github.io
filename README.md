@@ -1,6 +1,6 @@
 # Huroof by AA
 
-### [▶ Website kholo: abdul-ahad153.github.io/huroof](https://abdul-ahad153.github.io/huroof/)
+### [▶ Website kholo: huroofbyaa.github.io](https://huroofbyaa.github.io)
 
 Ishq, gham, zindagi aur samaj par shayari. Suno, padho, mehsoos karo.
 
