@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i),E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const X=window.POSTS,C=window.HUROOF,LIVE=!!(C.url&&C.key),a=$('a'),m=$('m');
-const CAT=[['gham','Gham aur ishq','Jo kaha nahi gaya, wo yahan likha hai.'],['zindagi','Zindagi','Waqt, maut, umeed, aur khud se sawaal.'],['samaj','Samaj','Jo sab dekhte hain, par kehte kam hain.']];
+const CAT=[['gham','Gham aur ishq','Jo kaha nahi gaya, wo yahan likha hai.'],['zindagi','Zindagi','Daud, imaan, rishte, aur jeene ka matlab.'],['waqt','Waqt aur umar','Birthday, naya saal, aur haath se nikalta waqt.'],['samaj','Samaj','Jo sab dekhte hain, par kehte kam hain.']];
 const M={beed:'Banjar zameen, jo kisi kaam ki nahi','veeran-e-zindagi':'Ujdi hui, sunsaan zindagi',"mutma'in":'Jise tasalli ho, sukoon mein',asra:'Sahara, panaah',astiyan:'Chita ke baad bachi haddiyan, jo ganga mein bahayi jaati hain',tasleem:'Maan lena, sar jhuka dena',nafs:'Andar ki khwahishein, jo bhatkati hain',firaun:'Zaalim, ghamandi raja. Yahan: apna ghamand',zameer:'Andar ki sachchi awaaz',parcham:'Jhanda',awaam:'Aam log, janta',hayat:'Zindagi',phakiri:'Kuch na hone ki zindagi, phir bhi befikr'};
 let st;const store={get(k,d){try{return JSON.parse(localStorage.getItem('huroof.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('huroof.'+k,JSON.stringify(v))}catch{}}};
 const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(st);st=setTimeout(()=>$('say').hidden=true,5000)};
@@ -28,15 +28,18 @@ const db=LIVE?{
 const isAdmin=()=>LIVE?!!tok:true;
 $('pv').hidden=LIVE;
 // --- home
-const TABS=[['sab','Sab topics'],['views','Most viewed'],['likes','Most liked'],['shares','Most shared']];let tab='sab',homeY=0;
-TABS.forEach(([k,t])=>$('tabs').append(E('button',{textContent:t,onclick(){tab=k;home()}})));
+const SORT=[['views','Most viewed'],['likes','Most liked'],['shares','Most shared']];let topic='',sort='',homeY=0;
+[['','Sab'],...CAT].forEach(([k,t])=>$('tabs').append(E('a',{href:'#'+(k||'home'),textContent:t},E('span',{textContent:' '+X.filter(p=>!k||p.c==k).length}))));
+SORT.forEach(([k,t])=>$('sort').append(E('button',{textContent:t,onclick(){sort=sort==k?'':k;home()}})));
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const card=p=>{const s=N[p.s],th=E('div',{className:'th',innerHTML:scene(p.n,1)});
  if(p.a)th.append(E('span',{className:'pl',innerHTML:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10L5 18Z" fill="currentColor"/></svg>'}));th.append(E('span',{className:'du',textContent:p.a?mmss(p.a.d):'Padho'}));
  return E('a',{className:'item',href:'#'+p.s},E('h3',{textContent:p.t}),th,E('p',{textContent:p.x}),E('p',{className:'st',textContent:`${s.views} views, ${s.likes} likes, ${s.shares} shares`}))};
-function home(){[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',TABS[i][0]==tab));const L=$('list');L.textContent='';
- if(tab=='sab')CAT.forEach(([k,t,d])=>L.append(E('h2',{textContent:t}),E('p',{className:'sub',textContent:d}),...X.filter(p=>p.c==k).map(card)));
- else{const r=X.filter(p=>N[p.s][tab]>0).sort((x,y)=>N[y.s][tab]-N[x.s][tab]);L.append(E('h2',{textContent:TABS.find(t=>t[0]==tab)[1]}),E('p',{className:'sub',textContent:r.length?'Sabse upar wali sabse aage hai.':'Abhi ginti shuru nahi hui. Koi shayari kholo, yahan dikhne lagegi.'}),...r.map(card))}}
+function home(){const L=$('list'),all=topic?X.filter(p=>p.c==topic):X;L.textContent='';
+ [...$('tabs').children].forEach((b,i)=>(i?CAT[i-1][0]:'')==topic?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));[...$('sort').children].forEach((b,i)=>b.setAttribute('aria-pressed',SORT[i][0]==sort));
+ $('back').href='#'+(topic||'home');$('bt').textContent=topic?CAT.find(c=>c[0]==topic)[1]:'Sab shayari';
+ if(sort){const r=all.filter(p=>N[p.s][sort]>0).sort((x,y)=>N[y.s][sort]-N[x.s][sort]);L.append(E('h2',{textContent:SORT.find(t=>t[0]==sort)[1]}),E('p',{className:'sub',textContent:r.length?'Sabse upar wali sabse aage hai.':'Yahan abhi ginti shuru nahi hui. Koi shayari kholo, phir dekho.'}),...r.map(card));return}
+ CAT.filter(c=>!topic||c[0]==topic).forEach(([k,t,d])=>{const q=X.filter(p=>p.c==k),n=topic?q.length:2;L.append(E('section',{},E('h2',{textContent:t}),E('p',{className:'sub',textContent:d}),...q.slice(0,n).map(card),...(n<q.length?[E('a',{className:'all',href:'#'+k,textContent:`${t} ki saari ${q.length} shayari dekho`})]:[])))})}
 // --- player
 let cur=null,W=[],LN=[],cw=-1,cl=-1,music=true,sp=1,gen=0;const SP=[.7,.85,1,1.2];
 const place=()=>{const d=LN[cl];if(d)$('roll').style.transform=`translateY(${Math.round($('view').clientHeight*.46-d.offsetTop+$('roll').offsetTop-d.offsetHeight/2)}px)`};
@@ -102,7 +105,7 @@ async function admin(){const B=$('ab');document.title='AA ka kamra';if(!LIVE){B.
  try{const r=await api('/rest/v1/reports?select=comment_id',{auth:1}),q={};r.forEach(x=>q[x.comment_id]=(q[x.comment_id]||0)+1);const ids=Object.keys(q);if(!ids.length){box.append(E('p',{className:'note',textContent:'Koi report nahi.'}));return}
   (await api('/rest/v1/comments?select=id,slug,name,body,created_at&id=in.('+ids+')')).sort((x,y)=>q[y.id]-q[x.id]).forEach(c=>{const w=E('div',{id:'cl'},row(c));w.querySelector('small').textContent=`${q[c.id]} report, ${X.find(p=>p.s==c.slug)?.t}`;box.append(w)})}catch(e){if(e.status==401){tok=null;try{sessionStorage.removeItem('huroof.tok')}catch{}admin()}else box.append(E('p',{className:'note',textContent:'Reports nahi khule.'}))}}
 // --- pages
-function route(){const h=location.hash.slice(1),p=X.find(x=>x.s==h),ad=h=='aa-admin';if(!$('home').hidden&&(p||ad))homeY=scrollY;
+function route(){const h=location.hash.slice(1),p=X.find(x=>x.s==h),ad=h=='aa-admin',was=topic,open=!$('home').hidden;if(open&&(p||ad))homeY=scrollY;if(!p&&!ad){topic=CAT.some(c=>c[0]==h)?h:'';if(open||topic!=was){homeY=0;if(topic!=was)sort=''}}
  $('home').hidden=!!p||ad;$('post').hidden=!p;$('admin').hidden=!ad;if(p){post(p);scrollTo(0,0)}else{gen++;stop();cur=cur0=null;if(ad){admin();scrollTo(0,0)}else{document.title='Huroof by AA';home();scrollTo(0,homeY)}}}
 addEventListener('hashchange',route);route();document.fonts?.ready.then(()=>cl>=0&&place());
 db.stats().then(()=>{if(cur0)counts();else if(!$('home').hidden)home()}).catch(()=>{});
