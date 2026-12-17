@@ -75,7 +75,7 @@ const words=(h,arr)=>arr.forEach(t=>{const k=M[t.toLowerCase().replace(/[^a-z'-]
 function counts(){const s=N[cur0.s];$('lc').textContent=s.likes;$('sc').textContent=s.shares;$('vc').textContent=s.views+' views';$('like').setAttribute('aria-pressed',mine.has(cur0.s))}
 let cur0=null;
 function post(p){gen++;stop();cur0=p;cur=p.a?p:null;document.title=p.t+', Huroof by AA';
- $('pic').innerHTML=scene(p.n,0,1);$('stage').style.setProperty('--bi',`url(photo/${BP[p.n]}-r.webp)`);$('stage').style.setProperty('--bc',glow(p.n));$('stage').classList.toggle('mute',!p.a);for(const i of['bar','big','mark'])$(i).hidden=!p.a;$('soon').hidden=!!p.a;
+ $('pic').innerHTML=scene(p.n,0,1);$('stage').style.setProperty('--bi',`url(photo/${BP[p.n]}.webp)`);$('stage').classList.toggle('mute',!p.a);for(const i of['bar','big','mark'])$(i).hidden=!p.a;$('soon').hidden=!!p.a;
  const R=$('roll');R.textContent='';R.style.transform='';W=[];LN=[];cw=cl=-1;
  const L=p.a?p.l:[[p.st[0][0].split(' ').slice(0,26).concat(p.pr?['...']:[]),null]];
  L.forEach(([r,h],i)=>{const d=E('div',{className:'ln on'}),mk=(x,c)=>{const q=E('p',{className:c});if(c=='h')q.lang='hi';const o=x.map(t=>{const s=E('span',{className:'w',textContent:t});q.append(s,' ');return s});d.append(q);return o};
