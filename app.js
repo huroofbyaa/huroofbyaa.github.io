@@ -48,7 +48,9 @@ function draw(){if(!cur)return;const t=a.currentTime||0;let w=-1;while(w+1<W.len
  if(lit!==cw){W[cw]?.e.forEach(e=>e.classList.remove('now'));W[lit]?.e.forEach(e=>e.classList.add('now'));cw=lit}
  let l=w<0?0:W[w].i;if(w>=0&&w+1<W.length&&W[w+1].i>l&&W[w+1].t-t<.5)l++;
  if(l!==cl){cl=l;LN.forEach((d,i)=>d.className='ln'+(i==l?' on':i<l?' past':''));place()}$('seek').value=t;$('time').textContent=mmss(t)}
-const sync=()=>{if(a.readyState&&m.readyState)m.currentTime=Math.min(a.currentTime,(m.duration||1)-1)};
+const per=()=>Math.max(5,(m.duration||7)-2);
+const sync=()=>{if(a.readyState&&m.readyState)m.currentTime=a.currentTime%per()};
+m.ontimeupdate=()=>{if(!a.paused&&m.currentTime>=per())m.currentTime=.5};m.onended=()=>{if(!a.paused){m.currentTime=.5;m.play().catch(()=>{})}};
 const ui=p=>{$('pi').setAttribute('d',p?'M4 2H8V18H4ZM12 2H16V18H12Z':'M4 2L18 10L4 18Z');$('play').setAttribute('aria-label',p?'Roko':'Chalao');$('big').style.display=p||a.currentTime>0&&!a.ended?'none':'flex'};
 const loop=()=>{draw();if(!a.paused)requestAnimationFrame(loop)};
 const rate=()=>{for(const x of[a,m]){x.preservesPitch=true;x.defaultPlaybackRate=x.playbackRate=sp}$('spd').textContent=sp+'x';$('sm').setAttribute('aria-disabled',sp==SP[0]);$('sx').setAttribute('aria-disabled',sp==SP.at(-1))};
