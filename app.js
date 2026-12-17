@@ -41,7 +41,7 @@ function home(){const L=$('list'),all=topic?X.filter(p=>p.c==topic):X;L.textCont
  if(sort){const r=all.filter(p=>N[p.s][sort]>0).sort((x,y)=>N[y.s][sort]-N[x.s][sort]);L.append(E('h2',{textContent:SORT.find(t=>t[0]==sort)[1]}),E('p',{className:'sub',textContent:r.length?'Sabse upar wali sabse aage hai.':'Yahan abhi ginti shuru nahi hui. Koi shayari kholo, phir dekho.'}),...r.map(card));return}
  CAT.filter(c=>!topic||c[0]==topic).forEach(([k,t,d])=>{const q=X.filter(p=>p.c==k),n=topic?q.length:2;L.append(E('section',{},E('h2',{textContent:t}),E('p',{className:'sub',textContent:d}),...q.slice(0,n).map(card),...(n<q.length?[E('a',{className:'all',href:'#'+k,textContent:`${t} ki saari ${q.length} shayari dekho`})]:[])))})}
 // --- player
-let cur=null,W=[],LN=[],cw=-1,cl=-1,music=true,sp=1,gen=0;const SP=[.7,.85,1,1.2];
+let cur=null,W=[],LN=[],cw=-1,cl=-1,music=true,sp=1,gen=0;const SP=[.55,.7,.85,1,1.15,1.3,1.5];let fade=0;
 const place=()=>{const d=LN[cl];if(d)$('roll').style.transform=`translateY(${Math.round($('view').clientHeight*.46-d.offsetTop+$('roll').offsetTop-d.offsetHeight/2)}px)`};
 function draw(){if(!cur)return;const t=a.currentTime||0;let w=-1;while(w+1<W.length&&W[w+1].t<=t+.04)w++;
  const lit=w>=0&&t<W[w].t+1.1&&t<cur.a.d-.05?w:-1;
@@ -51,11 +51,15 @@ function draw(){if(!cur)return;const t=a.currentTime||0;let w=-1;while(w+1<W.len
 const sync=()=>{if(a.readyState&&m.readyState)m.currentTime=Math.min(a.currentTime,(m.duration||1)-1)};
 const ui=p=>{$('pi').setAttribute('d',p?'M4 2H8V18H4ZM12 2H16V18H12Z':'M4 2L18 10L4 18Z');$('play').setAttribute('aria-label',p?'Roko':'Chalao');$('big').style.display=p||a.currentTime>0&&!a.ended?'none':'flex'};
 const loop=()=>{draw();if(!a.paused)requestAnimationFrame(loop)};
-const rate=()=>{for(const x of[a,m]){x.preservesPitch=true;x.defaultPlaybackRate=x.playbackRate=sp}$('spd').textContent=sp+'x';$('spd').setAttribute('aria-label','Speed, abhi '+sp)};
-const stop=()=>{a.pause();m.pause()};
-$('play').onclick=$('big').onclick=()=>{if(!a.paused)return stop();if(a.ended)a.currentTime=0;sync();m.muted=!music;m.play().catch(()=>{});a.play().catch(()=>{m.pause();say('Awaaz nahi chali. Dobara dabao.')})};
-a.onplay=()=>{ui(true);loop()};a.onpause=()=>{if(!a.ended)m.pause();ui(false)};a.onended=()=>{ui(false);draw()};a.onseeked=draw;a.onloadedmetadata=m.onloadedmetadata=rate;
-$('seek').oninput=e=>{a.currentTime=+e.target.value;sync();draw()};$('spd').onclick=()=>{sp=SP[(SP.indexOf(sp)+1)%4];rate();sync()};
+const rate=()=>{for(const x of[a,m]){x.preservesPitch=true;x.defaultPlaybackRate=x.playbackRate=sp}$('spd').textContent=sp+'x';$('sm').setAttribute('aria-disabled',sp==SP[0]);$('sx').setAttribute('aria-disabled',sp==SP.at(-1))};
+const stop=()=>{a.pause();m.pause();clearInterval(fade);fade=0;m.volume=1};
+const calm=()=>{clearInterval(fade);fade=0;m.volume=1};
+const toggle=()=>{if(!a.paused)return stop();calm();if(a.ended)a.currentTime=0;sync();m.muted=!music;m.play().catch(()=>{});a.play().catch(()=>{m.pause();say('Awaaz nahi chali. Dobara dabao.')})};
+const tap=()=>{const p=a.paused;toggle();$('fi').setAttribute('d',p?'M4 2L18 10L4 18Z':'M4 2H8V18H4ZM12 2H16V18H12Z');$('fl').classList.remove('go');void $('fl').offsetWidth;$('fl').classList.add('go')};
+$('play').onclick=$('big').onclick=toggle;$('hit').onclick=tap;
+addEventListener('keydown',e=>{if(e.code=='Space'&&cur&&!$('post').hidden&&!e.target.closest('input,textarea,button,a')){e.preventDefault();tap()}});
+a.onplay=()=>{ui(true);loop()};a.onpause=()=>{if(!a.ended)m.pause();ui(false)};a.onended=()=>{ui(false);draw();clearInterval(fade);let v=1;fade=setInterval(()=>{v-=.1;if(v<=0||!a.ended){const e=a.ended;calm();if(e){m.pause();m.currentTime=0}}else m.volume=v},100)};a.onseeked=draw;a.onloadedmetadata=m.onloadedmetadata=rate;
+$('seek').oninput=e=>{a.currentTime=+e.target.value;sync();draw()};const step=d=>{const n=SP[SP.indexOf(sp)+d];if(n){sp=n;rate();sync()}};$('sm').onclick=()=>step(-1);$('sx').onclick=()=>step(1);
 $('saaz').onclick=()=>{music=!music;m.muted=!music;$('saaz').setAttribute('aria-pressed',music);$('cut').style.display=music?'none':'block'};
 addEventListener('resize',()=>cl>=0&&place());
 const load=(x,f)=>{const g=gen;x.src=f;fetch(f).then(r=>r.ok?r.blob():0).then(b=>{if(b&&g==gen&&x.paused&&!x.currentTime)x.src=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}).catch(()=>{})};
@@ -65,7 +69,7 @@ const words=(h,arr)=>arr.forEach(t=>{const k=M[t.toLowerCase().replace(/[^a-z'-]
 function counts(){const s=N[cur0.s];$('lc').textContent=s.likes;$('sc').textContent=s.shares;$('vc').textContent=s.views+' views';$('like').setAttribute('aria-pressed',mine.has(cur0.s))}
 let cur0=null;
 function post(p){gen++;stop();cur0=p;cur=p.a?p:null;document.title=p.t+', Huroof by AA';
- $('pic').innerHTML=scene(p.n);$('stage').classList.toggle('mute',!p.a);for(const i of['bar','big','mark'])$(i).hidden=!p.a;$('soon').hidden=!!p.a;
+ $('pic').innerHTML=scene(p.n,!p.a);$('stage').classList.toggle('mute',!p.a);for(const i of['bar','big','mark'])$(i).hidden=!p.a;$('soon').hidden=!!p.a;
  const R=$('roll');R.textContent='';R.style.transform='';W=[];LN=[];cw=cl=-1;
  const L=p.a?p.l:[[p.st[0][0].split(' ').slice(0,26).concat(p.pr?['...']:[]),null]];
  L.forEach(([r,h],i)=>{const d=E('div',{className:'ln on'}),mk=(x,c)=>{const q=E('p',{className:c});if(c=='h')q.lang='hi';const o=x.map(t=>{const s=E('span',{className:'w',textContent:t});q.append(s,' ');return s});d.append(q);return o};
