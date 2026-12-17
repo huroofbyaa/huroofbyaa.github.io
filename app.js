@@ -7,7 +7,7 @@ let st;const store={get(k,d){try{return JSON.parse(localStorage.getItem('huroof.
 const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(st);st=setTimeout(()=>$('say').hidden=true,5000)};
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const me=store.get('me',null)||uuid();store.set('me',me);
-const mine=new Set(store.get('likes',[])),N={};X.forEach(p=>N[p.s]={views:0,likes:0,shares:0});
+const mine=new Set(store.get('likes',[])),N={};X.forEach(p=>N[p.s]={views:0,likes:0,shares:0,comments:0});
 let tok=null;try{tok=sessionStorage.getItem('huroof.tok')}catch{}
 // --- database
 const api=async(path,{method='GET',body,auth}={})=>{const h={apikey:C.key,'Content-Type':'application/json'};if(auth&&tok)h.Authorization='Bearer '+tok;
@@ -16,13 +16,13 @@ const api=async(path,{method='GET',body,auth}={})=>{const h={apikey:C.key,'Conte
 const rpc=(f,b)=>api('/rest/v1/rpc/'+f,{method:'POST',body:b});
 const local=store.get('local',{n:{},c:{}});const keep=()=>store.set('local',local);
 const db=LIVE?{
- stats:()=>api('/rest/v1/posts?select=slug,views,likes,shares').then(r=>r.forEach(x=>N[x.slug]&&(N[x.slug]=x))),
+ stats:()=>Promise.all([api('/rest/v1/posts?select=slug,views,likes,shares').then(r=>r.forEach(x=>N[x.slug]&&Object.assign(N[x.slug],x))),rpc('comment_counts',{}).then(r=>r.forEach(x=>N[x.slug]&&(N[x.slug].comments=x.n))).catch(()=>{})]),
  hit:(s,k)=>rpc('hit',{p_slug:s,p_kind:k,p_device:me}),like:(s,on)=>rpc('set_like',{p_slug:s,p_device:me,p_on:on}),
  comments:s=>api(`/rest/v1/comments?select=id,name,body,created_at&slug=eq.${s}&order=created_at.desc&limit=200`),
  add:(s,n,b)=>rpc('post_comment',{p_slug:s,p_name:n,p_body:b,p_device:me}).then(r=>r[0]),
  del:id=>api('/rest/v1/comments?id=eq.'+id+'&select=id',{method:'DELETE',auth:1}),report:id=>rpc('report_comment',{p_id:id,p_device:me})
 }:{
- async stats(){for(const s in local.n)if(N[s])N[s]={...local.n[s]}},async hit(s,k){local.n[s]={...N[s]};keep()},async like(s,on){local.n[s]={...N[s]};keep()},
+ async stats(){for(const s in local.n)if(N[s])Object.assign(N[s],local.n[s]);for(const s in local.c)if(N[s])N[s].comments=local.c[s].length},async hit(s,k){local.n[s]={...N[s]};keep()},async like(s,on){local.n[s]={...N[s]};keep()},
  async comments(s){return local.c[s]||[]},async add(s,n,b){const c={id:Date.now(),name:n,body:b,created_at:new Date().toISOString()};(local.c[s]||=[]).unshift(c);keep();return c},
  async del(id){for(const s in local.c)local.c[s]=local.c[s].filter(c=>c.id!=id);keep()},async report(){}};
 const isAdmin=()=>LIVE?!!tok:true;
@@ -36,7 +36,7 @@ SORT.forEach(([k,t])=>$('sort').append(E('button',{textContent:t,onclick(){sort=
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const card=p=>{const s=N[p.s],th=E('div',{className:'th',innerHTML:scene(p.n,1)});
  if(p.a)th.append(E('span',{className:'pl',innerHTML:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10L5 18Z" fill="currentColor"/></svg>'}));th.append(E('span',{className:'du',textContent:p.a?mmss(p.a.d):'Padho'}));
- return E('a',{className:'item',href:'#'+p.s},E('h3',{textContent:p.t}),th,E('p',{textContent:p.x}),E('p',{className:'st',textContent:`${s.views} views, ${s.likes} likes, ${s.shares} shares`}))};
+ return E('a',{className:'item',href:'#'+p.s},E('h3',{textContent:p.t}),th,E('p',{textContent:p.x}),E('p',{className:'st',textContent:`${s.views} views, ${s.likes} likes, ${s.comments} comments, ${s.shares} shares`}))};
 function hero(){const c=CAT.find(c=>c[0]==topic),f='photo/'+PH[topic]+'.webp',i=$('hp');$('hero').classList.toggle('tp',!!c);$('ht').hidden=!c;$('ht').textContent=c?c[1]:'';$('hd').textContent=c?c[2]:'Ishq, gham, zindagi aur samaj. Suno, padho, mehsoos karo.';
  i.className=topic;if(i.getAttribute('src')!=f){i.src=f;void i.offsetWidth;i.classList.add('in')}}
 function home(){hero();const L=$('list'),all=topic?X.filter(p=>p.c==topic):X;L.textContent='';
@@ -102,7 +102,7 @@ const when=d=>{const s=(Date.now()-new Date(d))/1e3;return s<60?'Abhi':s<3600?Ma
 const row=(c,gone)=>{const r=E('article',{},E('i',{textContent:[...c.name][0].toUpperCase()}),E('b',{textContent:c.name}),E('p',{textContent:c.body}),E('small',{textContent:when(c.created_at)}));let arm=0;
  r.append(isAdmin()?E('button',{className:'ad',textContent:'Hatao',async onclick(){if(!arm){arm=1;this.textContent='Pakka?';setTimeout(()=>{arm=0;this.textContent='Hatao'},3000);return}try{const x=await db.del(c.id);if(LIVE&&!x?.length&&x!==null)throw 0;r.remove();gone?.();say('Comment hata diya.')}catch(e){if(e.status==401){tok=null;say('Login khatam ho gaya. Dobara login karo.')}else say('Comment nahi hata.')}}})
   :E('button',{textContent:'Report',async onclick(){try{await db.report(c.id);this.textContent='Bata diya';this.onclick=null}catch{say('Report nahi gaya.')}}}));return r};
-const tally=()=>{const n=$('cl').querySelectorAll('article').length;$('cnt').textContent=n;if(!n)$('cl').replaceChildren(E('p',{className:'note',style:'margin-top:18px',textContent:'Abhi koi comment nahi hai. Pehla comment tumhara ho sakta hai.'}))};
+const tally=()=>{const n=$('cl').querySelectorAll('article').length;$('cnt').textContent=n;if(cur0&&n<200)N[cur0.s].comments=n;if(!n)$('cl').replaceChildren(E('p',{className:'note',style:'margin-top:18px',textContent:'Abhi koi comment nahi hai. Pehla comment tumhara ho sakta hai.'}))};
 async function showComments(p){try{const r=await db.comments(p.s);if(cur0!=p)return;$('cl').replaceChildren(...r.map(c=>row(c,tally)));tally()}catch{$('cl').replaceChildren(E('p',{className:'note',textContent:'Comments nahi khule. Page dobara kholo.'}))}}
 $('nm').value=store.get('name','');
 $('f').onsubmit=async e=>{e.preventDefault();const p=cur0,n=$('nm').value.trim(),c=$('ct').value.trim(),bad=t=>{$('err').textContent=t;$('err').hidden=!t};if(!n||!c)return bad(n?'Comment likho.':'Apna naam likho.');bad('');$('go').disabled=true;
