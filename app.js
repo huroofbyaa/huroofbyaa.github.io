@@ -80,7 +80,7 @@ function post(p){gen++;stop();cur0=p;cur=p.a?p:null;document.title=p.t+', Huroof
  const L=p.a?p.l:[[p.st[0][0].split(' ').slice(0,26).concat(p.pr?['...']:[]),null]];
  L.forEach(([r,h],i)=>{const d=E('div',{className:'ln on'}),mk=(x,c)=>{const q=E('p',{className:c});if(c=='h')q.lang='hi';const o=x.map(t=>{const s=E('span',{className:'w',textContent:t});q.append(s,' ');return s});d.append(q);return o};
   const x=mk(r,'r'),y=h?mk(h,'h'):[];if(p.a)p.a.t[i].forEach((t,k)=>W.push({t,i,e:[x[k],y[k]]}));R.append(d);LN.push(d)});
- if(p.a){sp=p.c=='gham'?.85:1;$('seek').max=p.a.d;a.currentTime=0;load(a,p.a.f);load(m,p.a.m);rate();draw();ui(false)}else{cl=0;place()}
+ if(p.a){sp=p.c=='gham'||p.sl?.85:1;$('seek').max=p.a.d;a.currentTime=0;load(a,p.a.f);load(m,p.a.m);rate();draw();ui(false)}else{cl=0;place()}
  $('ti').textContent=p.t;const T=$('poem');T.textContent='';T.className=p.pr?'pr':'';let at=0,gl=false;
  p.st.forEach((s,i)=>{const h=E('p',{className:'hin'}),b=E('div',{className:'sh'},h);
   if(p.l){const v=E('p',{className:'dev',lang:'hi'});p.l.slice(at,at+=p.g[i]).forEach(([r,d],q)=>{if(q){h.append(E('br'));v.append(E('br'))}words(h,r);v.append(d.join(' '))});b.append(v)}
