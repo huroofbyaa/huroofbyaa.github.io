@@ -29,7 +29,7 @@ const isAdmin=()=>LIVE?!!tok:true;
 $('pv').hidden=LIVE;
 // --- home
 const PH={'':'tircha',gham:'peeche',zindagi:'saamne',waqt:'side',samaj:'haath'};
-const BP={8:'side',6:'peeche',13:'peeche',21:'tircha',22:'tircha',23:'side',30:'saamne',3:'side',4:'saamne',7:'side',9:'saamne',10:'tircha',17:'side',18:'saamne',19:'peeche',25:'peeche',26:'tircha',16:'tircha',12:'saamne',5:'side',14:'tircha',15:'peeche'};
+const BP={8:'side',6:'peeche',13:'peeche',21:'tircha',22:'tircha',23:'side',30:'saamne',3:'side',4:'saamne',7:'side',9:'saamne',10:'tircha',17:'side',18:'saamne',19:'peeche',25:'peeche',26:'tircha',16:'tircha',12:'saamne',5:'side',14:'tircha',15:'peeche',35:'peeche'};
 const SORT=[['views','Most viewed'],['likes','Most liked'],['shares','Most shared']];let topic='',sort='',homeY=0;
 [['','Sab'],...CAT].forEach(([k,t])=>$('tabs').append(E('a',{href:'#'+(k||'home'),textContent:t},E('span',{textContent:' '+X.filter(p=>!k||p.c==k).length}))));
 SORT.forEach(([k,t])=>$('sort').append(E('button',{textContent:t,onclick(){sort=sort==k?'':k;home()}})));
